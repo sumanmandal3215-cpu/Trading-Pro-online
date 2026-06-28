@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FX Casino - Ultimate Live Trading Platform</title>
+    <style>
+        /* Neon Lighting & Clean Dark Gold Theme */
+        :root {
+            --bg-color: #06090e;
+            --card-bg: #0d1117;
+            --primary-gold: #ffde7d;
+            --purple-btn: #8a2be2;
+            --green-glow: #00ff87;
+            --red-glow: #ff0055;
+            --text-main: #f0f4f8;
+            --border-color: #21262d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Bottom Menu Styles */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--card-bg);
+            display: flex;
+            justify-content: space-around;
+            padding: 14px 0;
+            border-top: 2px solid var(--border-color);
+            z-index: 1000;
+            box-shadow: 0 -10px 25px rgba(0,0,0,0.6);
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: #8b949e;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .nav-btn.active {
+            color: var(--primary-gold);
+            text-shadow: 0 0 10px var(--primary-gold);
+        }
+
+        /* Sections Structure */
+        .app-section {
+            display: none;
+            padding: 15px;
+            padding-bottom: 95px; 
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .app-section.active {
+            display: block;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.7);
+        }
+
+        /* Account Type Switcher Tabs */
+        .account-switcher {
+            display: flex;
+            background: #161b22;
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .acc-tab {
+            flex: 1;
+            background: none;
+            border: none;
+            color: #8b949e;
+            padding: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+
+        .acc-tab.active {
+            background: linear-gradient(135deg, #ffd700, #b8860b);
+            color: #000;
+        }
+
+        /* Market Buttons Scroll Bar */
+        .market-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            scrollbar-width: none;
+        }
+        .market-tabs::-webkit-scrollbar { display: none; }
+
+        .m-tab {
+            background: #161b22;
+            border: 1px solid var(--border-color);
+            color: #c9d1d9;
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+        .m-tab.active {
+            background: linear-gradient(135deg, #ffd700, #b8860b);
+            color: #000;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 12px rgba(255, 222, 125, 0.5);
+        }
+
+        /* Chart Frame Box */
+        .chart-box {
+            height: 320px;
+            background-color: #000;
+            border-radius: 12px;
+            position: relative;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .live-amount-badge {
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(13, 17, 23, 0.95);
+            padding: 10px 22px;
+            border-radius: 30px;
+            color: var(--primary-gold);
+            border: 2px solid var(--primary-gold);
+            font-size: 15px;
+            font-weight: bold;
+            z-index: 999;
+            box-shadow: 0 0 20px var(--primary-gold);
+            display: none;
+        }
+
+        /* Input Controls */
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            background-color: #161b22;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: #fff;
+            box-sizing: border-box;
+            font-size: 16px;
+            text-align: center;
+            font-weight: bold;
+        }
+        input:focus { border-color: var(--primary-gold); outline: none; }
+
+        .action-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ffd700, #b8860b);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(255,215,0,0.3);
+        }
+
+        .purple-btn {
+            background: linear-gradient(135deg, #8a2be2, #4b0082) !important;
+            color: #fff !important;
+            box-shadow: 0 4px 15px rgba(138,43,226,0.4) !important;
+        }
+
+        /* Buy & Sell Glowing Grid */
+        .trade-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .trade-btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .btn-buy { background: linear-gradient(135deg, #00cb6a, #00ff87); box-shadow: 0 0 15px rgba(0, 255, 135, 0.4); }
+        .btn-sell { background: linear-gradient(135deg, #d90429, #ff0055); box-shadow: 0 0 15px rgba(255, 0, 85, 0.4); }
+        .trade-btn:disabled { background: #21262d !important; box-shadow: none !important; color: #8b949e; cursor: not-allowed; }
+
+        .qr-box img { width: 200px; height: 200px; margin: 15px 0; border: 4px solid #fff; border-radius: 12px; }
+        .crypto-address { background-color: #161b22; padding: 14px; word-break: break-all; border-radius: 8px; font-size: 14px; margin: 10px 0; border: 1px dashed var(--primary-gold); color: #fff; font-family: monospace; }
+        .timer-display { color: var(--red-glow); font-weight: bold; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. LOGIN / REGISTER APP SCREEN -->
+    <div id="auth-section" class="app-section active">
+        <div class="card" style="margin-top: 60px;">
+            <h1 style="color: var(--primary-gold); text-shadow: 0 0 15px rgba(255,222,125,0.3); letter-spacing: 2px;">FX CASINO</h1>
+            <p style="color: #8b949e; font-size: 14px;">Sign in or create a secure account</p>
+            <input type="email" id="auth-email" placeholder="Email Address">
+            <input type="password" id="auth-pass" placeholder="Password">
+            
+            <button class="action-btn" style="margin-bottom:12px;" onclick="handleAuth('LOGIN')">LOG IN</button>
+            <button class="action-btn purple-btn" onclick="handleAuth('REGISTER')">REGISTER</button>
+        </div>
+    </div>
+
+    <!-- 2. LIVE TRADING DASHBOARD -->
+    <div id="trading-section" class="app-section">
+        
+        <!-- Demo & Real Account Switcher Tabs -->
+        <div class="account-switcher">
+            <button id="demo-acc-btn" class="acc-tab active" onclick="switchAccountMode('DEMO')">Demo Account</button>
+            <button id="real-acc-btn" class="acc-tab" onclick="switchAccountMode('REAL')">Real Account</button>
+        </div>
+
+        <div class="balance-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <div>UID: <span id="user-uid" style="color: var(--primary-gold); font-weight: bold;">000000</span></div>
+            <div style="text-align: right;">
+                <span id="balance-label" style="font-size: 11px; color: #8b949e; letter-spacing: 1px;">DEMO BALANCE</span><br>
+                <span style="font-size: 24px; font-weight: bold; color: var(--green-glow);">$<span id="user-balance">10000.00</span></span>
+            </div>
+        </div>
+
+        <!-- 24H Markets Selector Tabs Line -->
+        <div class="market-tabs">
+            <button class="m-tab active" onclick="changeMarket('BTCUSDT', this)">BTC/USDT</button>
+            <button class="m-tab" onclick="changeMarket('ETHUSDT', this)">ETH/USDT</button>
+            <button class="m-tab" onclick="changeMarket('EURUSD', this)">EUR/USD</button>
+            <button class="m-tab" onclick="changeMarket('GBPUSD', this)">GBP/USD</button>
+            <button class="m-tab" onclick="changeMarket('SOLUSDT', this)">SOL/USDT</button>
+        </div>
+
+        <!-- TradingView iframe Area Frame -->
+        <div class="card" style="padding: 10px; background: #000;">
+            <div class="chart-box">
+                <div class="live-amount-badge" id="live-bet-badge">$0.00 (BUY)</div>
+                <iframe id="tv-chart-frame" src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_chart&symbol=BINANCE:BTCUSDT&interval=1&theme=dark&style=1&timezone=Etc%2FUTC"></iframe>
+            </div>
+        </div>
+
+        <!-- Stake & Trade Controls -->
+        <div class="card">
+            <span style="font-size: 12px; color:#8b949e; font-weight: bold;">STAKE AMOUNT ($)</span>
+            <input type="number" id="stake-amount" value="100">
+            
+            <div class="trade-buttons">
+                <button id="buy-btn" class="trade-btn btn-buy" onclick="placeTrade('BUY')">BUY</button>
+                <button id="sell-btn" class="trade-btn btn-sell" onclick="placeTrade('SELL')">SELL</button>
+            </div>
+            <div id="lock-timer-msg" class="timer-display" style="display: none; margin-top: 12px;">Lock Time Remaining: <span id="secs">120</span>s</div>
+        </div>
+    </div>
+
+    <!-- 3. DEPOSIT INTERFACE -->
+    <div id="deposit-section" class="app-section">
+        <div class="card">
+            <h3 style="color: var(--primary-gold);">Tether (USDT TRC-20) Deposit</h3>
+            <p style="color: #8b949e; font-size: 13px;">Funds will instantly auto-credit to your <b>Real Account</b> balance.</p>
+            <input type="number" id="dep-amount" placeholder="Amount in USD (Min $10)">
+            <button class="action-btn" onclick="generateDepositQR()">Generate Gateway Address</button>
+
+            <div id="qr-pay-area" style="display: none; margin-top: 20px;">
+                <div class="timer-display" style="margin-bottom: 12px;">Complete payment in: 14:52</div>
+                <div class="qr-box">
+                    <img id="admin-qr-img" src="" alt="Gateway QR">
+                </div>
+                <span style="font-size: 12px; color: #8b949e; display:block; text-align:left;">USDT TRC-20 Address to Pay:</span>
+                <div class="crypto-address" id="admin-usdt-address">---</div>
+                
+                <span style="font-size: 12px; color: #8b949e; display:block; text-align:left;">Exact Amount to Send:</span>
+                <div class="crypto-address" id="req-amount-show" style="font-weight: bold; color: var(--green-glow); border-color: var(--green-glow);">0.00 USDT</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. WITHDRAW INTERFACE -->
+    <div id="withdraw-section" class="app-section">
+        <div class="card">
+            <h3 style="color: var(--red-glow);">USDT TRC-20 Withdrawal</h3>
+            <p style="color: #8b949e; font-size: 13px;">Transfer earnings directly from your <b>Real Account</b> to your crypto wallet.</p>
+            <input type="text" id="wit-address" placeholder="Destination USDT TRC-20 Address">
+            <input type="number" id="wit-amount" placeholder="Withdrawal Amount ($)">
+            <button class="action-btn" style="background: linear-gradient(135deg, #ff0055, #d90429); color: #fff;" onclick="handleWithdraw()">Submit Withdrawal Payout</button>
+        </div>
+    </div>
+
+    <!-- 5. SECURE LIVE ADMIN CONTROL HOUSE -->
+    <div id="admin-section" class="app-section">
+        <div class="card" style="border: 2px solid var(--primary-gold);">
+            <h3 style="color: var(--primary-gold);">LIVE SYSTEM CONFIGURATION</h3>
+            <hr style="border-color: #21262d;">
+            
+            <label style="display:block; text-align:left; font-size:12px; color:var(--primary-gold);">Set Deposit Wallet USDT Address:</label>
+            <input type="text" id="cfg-address" value="TTmfRpr8QiCxyK2LJqToyeWqJ69SFP35Za">
+            
+            <label style="display:block; text-align:left; font-size:12px; color:var(--primary-gold);">Set Deposit QR Image URL (Direct):</label>
+            <input type="text" id="cfg-qr" value="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TTmfRpr8QiCxyK2LJqToyeWqJ69SFP35Za">
+            
+            <label style="display:block; text-align:left; font-size:12px; color:var(--primary-gold);">Anti-Whale Safety Core (Win Rate %):</label>
+            <input type="number" id="cfg-winrate" value="35">
+            
+
+            <label style="display:block; text-align:left; font-size:12px; color:var(--green-glow); margin-top: 15px;">[Admin Tool] Add Balance to Current User Real Account ($):</label>
+            <input type="number" id="cfg-add-real-bal" placeholder="Enter Amount, e.g. 500">
+            
+            <button class="action-btn purple-btn" style="margin-top:10px;" onclick="saveAdminSettings()">Publish All System Settings</button>
+        </div>
+    </div>
+
+    <!-- Visible Navigation Bars -->
+    <div class="bottom-nav" id="main-nav-bar" style="display: none;">
+        <button class="nav-btn active" onclick="switchTab('trading-section', this)">Trading</button>
+        <button class="nav-btn" onclick="switchTab('deposit-section', this)">Deposit</button>
+        <button class="nav-btn" onclick="switchTab('withdraw-section', this)">Withdraw</button>
+        <button class="nav-btn" style="color: #ff6b6b;" onclick="triggerSecretAdmin()">Admin</button> 
+    </div>
+
+    <script>
+        // Separate balances for Demo and Real accounts
+        let demoBalance = 10000.00;
+        let realBalance = 0.00; 
+        let currentMode = 'DEMO'; // Default mode
+
+        let adminAddress = "TTmfRpr8QiCxyK2LJqToyeWqJ69SFP35Za";
+        let adminQR = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TTmfRpr8QiCxyK2LJqToyeWqJ69SFP35Za";
+        let antiWhaleRate = 35; 
+        let isLocked = false;
+
+        function handleAuth(type) {
+            let email = document.getElementById('auth-email').value;
+            let pass = document.getElementById('auth-pass').value;
+            
+            if(email.includes("@") && pass.length >= 4) {
+                document.getElementById('user-uid').innerText = Math.floor(100000 + Math.random() * 900000);
+                document.getElementById('auth-section').classList.remove('active');
+                document.getElementById('trading-section').classList.add('active');
+                document.getElementById('main-nav-bar').style.display = 'flex';
+                updateBalanceDisplay();
+                alert(`${type} Successful!`);
+            } else {
+                alert("Please enter a valid email and a 4+ character password.");
+            }
+        }
+
+        // Handles Switch between Demo and Real
+        function switchAccountMode(mode) {
+            if(isLocked) {
+                alert("Cannot switch account modes during an active trade lock!");
+                return;
+            }
+            currentMode = mode;
+            
+            document.getElementById('demo-acc-btn').classList.remove('active');
+            document.getElementById('real-acc-btn').classList.remove('active');
+            
+            if(mode === 'DEMO') {
+                document.getElementById('demo-acc-btn').classList.add('active');
+                document.getElementById('balance-label').innerText = "DEMO BALANCE";
+            } else {
+                document.getElementById('real-acc-btn').classList.add('active');
+                document.getElementById('balance-label').innerText = "REAL BALANCE";
+            }
+            updateBalanceDisplay();
+        }
+
+        function updateBalanceDisplay() {
+            if(currentMode === 'DEMO') {
+                document.getElementById('user-balance').innerText = demoBalance.toFixed(2);
+            } else {
+                document.getElementById('user-balance').innerText = realBalance.toFixed(2);
+            }
+        }
+
+        function changeMarket(symbol, btnElement) {
+            if(isLocked) return;
+            document.querySelectorAll('.m-tab').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            
+            let prefix = (symbol.includes("USD") && !symbol.includes("USDT")) ? "FX:" : "BINANCE:";
+            document.getElementById('tv-chart-frame').src = `https://s.tradingview.com/widgetembed/?frameElementId=tradingview_chart&symbol=${prefix}${symbol}&interval=1&theme=dark&style=1&timezone=Etc%2FUTC`;
+        }
+
+        function switchTab(sectionId, btnElement) {
+            document.querySelectorAll('.app-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            if(btnElement) btnElement.classList.add('active');
+        }
+
+        function placeTrade(type) {
+            if(isLocked) return;
+            let stake = parseFloat(document.getElementById('stake-amount').value);
+            let activeBalance = (currentMode === 'DEMO') ? demoBalance : realBalance;
+
+            if(isNaN(stake) || stake <= 0 || stake > activeBalance) {
+                alert("Invalid stake amount or insufficient account balance.");
+                return;
+            }
+
+            // Deduct from appropriate account node
+            if(currentMode === 'DEMO') {
+                demoBalance -= stake;
+            } else {
+                realBalance -= stake;
+            }
+            updateBalanceDisplay();
+            
+            let badge = document.getElementById('live-bet-badge');
+            badge.innerText = `$${stake.toFixed(2)} (${type})`;
+            badge.style.display = 'block';
+
+            isLocked = true;
+            document.getElementById('buy-btn').disabled = true;
+            document.getElementById('sell-btn').disabled = true;
+            
+            let timeLeft = 120; 
+            let timerMsg = document.getElementById('lock-timer-msg');
+            let secsSpan = document.getElementById('secs');
+            timerMsg.style.display = 'block';
+            secsSpan.innerText = timeLeft;
+
+            let countdown = setInterval(() => {
+                timeLeft--;
+                secsSpan.innerText = timeLeft;
+                if(timeLeft <= 0) clearInterval(countdown);
+            }, 1000);
+
+            setTimeout(() => {
+                timerMsg.style.display = 'none';
+                badge.style.display = 'none';
+                
+                let isUserWinner = (Math.floor(Math.random() * 100) + 1 <= antiWhaleRa
